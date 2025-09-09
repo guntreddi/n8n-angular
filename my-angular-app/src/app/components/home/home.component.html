@@ -1,0 +1,101 @@
+<div class="home-container">
+  <!-- Header -->
+  <mat-toolbar color="primary" class="header-toolbar">
+    <span class="toolbar-title">
+      <mat-icon>security</mat-icon>
+      IT Suppourt Automation
+    </span>
+    <span class="spacer"></span>
+    <span class="user-info" *ngIf="currentUser">
+      Welcome, {{ currentUser.username }}!
+    </span>
+    <button mat-icon-button [matMenuTriggerFor]="userMenu" class="user-menu-button">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </mat-toolbar>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="welcome-section">
+      <h1>IT Suppourt Automation</h1>
+      <p class="subtitle">Manage your Microsoft Teams and other application passwords securely</p>
+    </div>
+
+    <!-- Password Management Cards -->
+    <div class="cards-container">
+      <!-- Microsoft Teams Password Reset Card -->
+      <mat-card class="action-card teams-card">
+        <mat-card-header>
+          <div mat-card-avatar class="teams-avatar">
+            <mat-icon>groups</mat-icon>
+          </div>
+          <mat-card-title>Microsoft Office Password</mat-card-title>
+          <mat-card-subtitle>Reset your Microsoft Teams login password</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>Update your Microsoft Teams password to maintain secure access to your team communications and collaboration tools.</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-raised-button 
+                  color="primary" 
+                  (click)="openTeamsPasswordResetDialog()"
+                  class="reset-button">
+            <mat-icon>lock_reset</mat-icon>
+            Reset Teams Password
+          </button>
+        </mat-card-actions>
+      </mat-card>
+
+      <!-- Coming Soon Cards -->
+      <mat-card class="action-card coming-soon-card">
+        <mat-card-header>
+          <div mat-card-avatar class="coming-soon-avatar">
+            <mat-icon>email</mat-icon>
+          </div>
+          <mat-card-title>Email Password</mat-card-title>
+          <mat-card-subtitle>Coming Soon</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>Reset your company email password. This feature will be available in the next update.</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-stroked-button disabled class="coming-soon-button">
+            <mat-icon>schedule</mat-icon>
+            Coming Soon
+          </button>
+        </mat-card-actions>
+      </mat-card>
+
+      <mat-card class="action-card coming-soon-card">
+        <mat-card-header>
+          <div mat-card-avatar class="coming-soon-avatar">
+            <mat-icon>vpn_key</mat-icon>
+          </div>
+          <mat-card-title>VPN Access</mat-card-title>
+          <mat-card-subtitle>Coming Soon</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>Manage your VPN credentials and access permissions. This feature will be available soon.</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-stroked-button disabled class="coming-soon-button">
+            <mat-icon>schedule</mat-icon>
+            Coming Soon
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Password Reset Dialog -->
+  <app-password-reset 
+    *ngIf="showPasswordResetDialog"
+    (closeDialog)="closePasswordResetDialog()">
+  </app-password-reset>
+</div>

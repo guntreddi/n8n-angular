@@ -1,0 +1,12 @@
+{
+    "/api": {
+        "target" : "https://juvarya.app.n8n.cloud",
+        "secure" : false,
+        "changeOrigin" :true,
+        "pathRewrite": {
+            "^/api": ""
+          },
+        "logLeval" : "Dubeg"
+    }
+}
+ 
